@@ -33,15 +33,9 @@ header {
   font-weight: bold;
 }
 
-.profile {
-  background: #1a2740;
-  padding: 10px;
-  border-radius: 8px;
-}
-
 main {
   padding: 30px 20px;
-  max-width: 1000px;
+  max-width: 950px;
   margin: auto;
 }
 
@@ -50,42 +44,44 @@ main {
 }
 
 .welcome h1 {
-  font-size: 29px;
   margin-bottom: 10px;
+  font-size: 28px;
 }
 
-.welcome p {
+.welcome p, .project p {
   color: #b7c1d5;
+  line-height: 1.6;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 18px;
+  font-weight: bold;
 }
 
 .create {
   background: #61e6b5;
   color: #08131a;
-  padding: 15px 22px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 16px;
   margin-top: 20px;
-  cursor: pointer;
 }
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 15px;
   margin: 30px 0;
 }
 
-.stat {
+.stat, .project, .form-box {
   background: #1a2740;
   padding: 22px;
   border-radius: 12px;
 }
 
-.stat h2 {
+.stat h2, .project h3 {
   color: #61e6b5;
-  font-size: 28px;
 }
 
 .stat p {
@@ -97,27 +93,69 @@ main {
   margin: 35px 0 18px;
 }
 
+.form-box {
+  display: none;
+  margin-bottom: 25px;
+}
+
+.form-box h2 {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #40506c;
+  border-radius: 8px;
+  background: #0b1020;
+  color: white;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.submit {
+  background: #61e6b5;
+  color: #08131a;
+  margin-top: 18px;
+}
+
+.cancel, .delete {
+  background: #34425c;
+  color: white;
+  margin-top: 18px;
+}
+
 .project {
-  background: #1a2740;
-  padding: 22px;
-  border-radius: 12px;
   margin-bottom: 15px;
 }
 
 .project h3 {
-  color: #61e6b5;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
-.project p {
-  color: #b7c1d5;
+.project small {
+  color: #61e6b5;
+  display: block;
+  margin-top: 12px;
 }
 
-.status {
-  display: inline-block;
-  margin-top: 15px;
-  color: #61e6b5;
-  font-size: 13px;
+.delete {
+  font-size: 12px;
+  padding: 9px 13px;
+}
+
+.empty {
+  color: #8995aa;
+  padding: 20px 0;
 }
 
 footer {
@@ -132,59 +170,198 @@ footer {
 
 <header>
   <div class="logo">SiteForge.</div>
-  <div class="profile">My Account</div>
+  <div>My Dashboard</div>
 </header>
 
 <main>
 
-  <section class="welcome">
-    <h1>Welcome to SiteForge 👋</h1>
-    <p>Your website projects, all in one place.</p>
+<section class="welcome">
+  <h1>Welcome to SiteForge 👋</h1>
+  <p>Build and manage your website projects.</p>
 
-    <button class="create"
-      onclick="alert('Website creation is coming soon!')">
-      + Create New Website
+  <button class="create" id="openForm">
+    + Create New Website
+  </button>
+</section>
+
+<section class="stats">
+
+  <div class="stat">
+    <h2 id="total">0</h2>
+    <p>Total Websites</p>
+  </div>
+
+  <div class="stat">
+    <h2>0</h2>
+    <p>Deployments</p>
+  </div>
+
+  <div class="stat">
+    <h2 id="projectsCount">0</h2>
+    <p>Projects</p>
+  </div>
+
+</section>
+
+<section class="form-box" id="projectForm">
+
+  <h2>Create a Website</h2>
+
+  <form id="newProject">
+
+    <label for="siteName">Website Name</label>
+    <input
+      id="siteName"
+      type="text"
+      placeholder="e.g. My Business Website"
+      maxlength="50"
+      required
+    >
+
+    <label for="siteDescription">Website Description</label>
+    <textarea
+      id="siteDescription"
+      placeholder="Describe your website..."
+      maxlength="200"
+      required
+    ></textarea>
+
+    <button class="submit" type="submit">
+      Create Project
     </button>
-  </section>
 
-  <section class="stats">
+    <button class="cancel" type="button" id="closeForm">
+      Cancel
+    </button>
 
-    <div class="stat">
-      <h2>0</h2>
-      <p>Total Websites</p>
-    </div>
+  </form>
+</section>
 
-    <div class="stat">
-      <h2>0</h2>
-      <p>Deployments</p>
-    </div>
+<h2 class="section-title">My Projects</h2>
 
-    <div class="stat">
-      <h2>0</h2>
-      <p>Projects</p>
-    </div>
-
-  </section>
-
-  <h2 class="section-title">My Projects</h2>
-
-  <div class="project">
-    <h3>My First Website</h3>
-    <p>Your SiteForge project is ready for development.</p>
-    <span class="status">● Prototype</span>
-  </div>
-
-  <div class="project">
-    <h3>New Project</h3>
-    <p>Your next big idea starts here.</p>
-    <span class="status">● Not started</span>
-  </div>
+<div id="projectList">
+  <p class="empty">No projects yet. Create your first website!</p>
+</div>
 
 </main>
 
 <footer>
   © 2026 SiteForge. Built for creators.
 </footer>
+
+<script>
+const STORAGE_KEY = "siteforge_projects";
+
+const openForm = document.getElementById("openForm");
+const closeForm = document.getElementById("closeForm");
+const projectForm = document.getElementById("projectForm");
+const newProject = document.getElementById("newProject");
+const projectList = document.getElementById("projectList");
+
+function getProjects() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveProjects(projects) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+}
+
+openForm.addEventListener("click", () => {
+  projectForm.style.display = "block";
+  document.getElementById("siteName").focus();
+});
+
+closeForm.addEventListener("click", () => {
+  projectForm.style.display = "none";
+  newProject.reset();
+});
+
+newProject.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById("siteName").value.trim();
+  const description = document.getElementById("siteDescription").value.trim();
+
+  if (!name || !description) return;
+
+  const projects = getProjects();
+
+  projects.push({
+    id: Date.now().toString(),
+    name,
+    description,
+    date: new Date().toLocaleDateString()
+  });
+
+  try {
+    saveProjects(projects);
+  } catch {
+    alert("Could not save your project. Check your browser storage.");
+    return;
+  }
+
+  newProject.reset();
+  projectForm.style.display = "none";
+  renderProjects();
+
+  alert("Your project has been created!");
+});
+
+function renderProjects() {
+  const projects = getProjects();
+
+  document.getElementById("total").textContent = projects.length;
+  document.getElementById("projectsCount").textContent = projects.length;
+
+  projectList.replaceChildren();
+
+  if (projects.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No projects yet. Create your first website!";
+    projectList.appendChild(empty);
+    return;
+  }
+
+  projects.forEach(project => {
+    const card = document.createElement("div");
+    card.className = "project";
+
+    const title = document.createElement("h3");
+    title.textContent = project.name;
+
+    const description = document.createElement("p");
+    description.textContent = project.description;
+
+    const date = document.createElement("small");
+    date.textContent = "Created: " + project.date;
+
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "Delete Project";
+
+    remove.addEventListener("click", () => {
+      if (!confirm("Delete this project?")) return;
+
+      const updated = getProjects().filter(
+        item => item.id !== project.id
+      );
+
+      saveProjects(updated);
+      renderProjects();
+    });
+
+    card.append(title, description, date, remove);
+    projectList.appendChild(card);
+  });
+}
+
+renderProjects();
+</script>
 
 </body>
 </html>
