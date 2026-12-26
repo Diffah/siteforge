@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteForge Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+}
+
+header {
+  padding: 22px;
+  background: #111a2d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #61e6b5;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.profile {
+  background: #1a2740;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+main {
+  padding: 30px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.welcome {
+  margin-bottom: 30px;
+}
+
+.welcome h1 {
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #b7c1d5;
+}
+
+.create {
+  background: #61e6b5;
+  color: #08131a;
+  padding: 15px 22px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.stat {
+  background: #1a2740;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+.stat h2 {
+  color: #61e6b5;
+  font-size: 28px;
+}
+
+.stat p {
+  color: #b7c1d5;
+  margin-top: 8px;
+}
+
+.section-title {
+  margin: 35px 0 18px;
+}
+
+.project {
+  background: #1a2740;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.project h3 {
+  color: #61e6b5;
+  margin-bottom: 8px;
+}
+
+.project p {
+  color: #b7c1d5;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 15px;
+  color: #61e6b5;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8995aa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SiteForge.</div>
+  <div class="profile">My Account</div>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <h1>Welcome to SiteForge 👋</h1>
+    <p>Your website projects, all in one place.</p>
+
+    <button class="create"
+      onclick="alert('Website creation is coming soon!')">
+      + Create New Website
+    </button>
+  </section>
+
+  <section class="stats">
+
+    <div class="stat">
+      <h2>0</h2>
+      <p>Total Websites</p>
+    </div>
+
+    <div class="stat">
+      <h2>0</h2>
+      <p>Deployments</p>
+    </div>
+
+    <div class="stat">
+      <h2>0</h2>
+      <p>Projects</p>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">My Projects</h2>
+
+  <div class="project">
+    <h3>My First Website</h3>
+    <p>Your SiteForge project is ready for development.</p>
+    <span class="status">● Prototype</span>
+  </div>
+
+  <div class="project">
+    <h3>New Project</h3>
+    <p>Your next big idea starts here.</p>
+    <span class="status">● Not started</span>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 SiteForge. Built for creators.
+</footer>
+
+</body>
+</html>
