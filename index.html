@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteForge - Build Your Future</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 22px 8%;
+  align-items: center;
+}
+
+.logo {
+  color: #61e6b5;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero h1 span { color: #61e6b5; }
+
+.hero p {
+  color: #b7c1d5;
+  max-width: 550px;
+  margin: 0 auto 30px;
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-block;
+  background: #61e6b5;
+  color: #08131a;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.services {
+  padding: 65px 8%;
+  text-align: center;
+  background: #111a2d;
+}
+
+.services h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1a2740;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.card h3 {
+  color: #61e6b5;
+  margin-bottom: 12px;
+}
+
+.card p { color: #b7c1d5; line-height: 1.6; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8995aa;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">SiteForge.</div>
+  <a href="#services">Our Services</a>
+</nav>
+
+<section class="hero">
+  <h1>Build. Launch.<br><span>Grow Online.</span></h1>
+  <p>Your ideas deserve a home on the internet.
+  Create, launch and manage your websites with SiteForge.</p>
+  <a href="#services" class="btn">Start Building</a>
+</section>
+
+<section class="services" id="services">
+  <h2>Everything You Need</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Website Creation</h3>
+      <p>Build beautiful websites for your ideas and businesses.</p>
+    </div>
+    <div class="card">
+      <h3>Fast Hosting</h3>
+      <p>Make your websites accessible around the world.</p>
+    </div>
+    <div class="card">
+      <h3>Easy Management</h3>
+      <p>Manage your website projects from one simple platform.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 SiteForge. All rights reserved.
+</footer>
+
+</body>
+</html>
